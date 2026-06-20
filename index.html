@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nasiya</title>
+
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial;
+}
+
+
+body{
+
+min-height:100vh;
+
+background:#0f172a;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+color:white;
+
+}
+
+
+
+.container{
+
+width:400px;
+
+background:#1e293b;
+
+padding:25px;
+
+border-radius:20px;
+
+}
+
+
+
+h1,h2,h3{
+
+text-align:center;
+
+}
+
+
+
+select,input,button{
+
+width:100%;
+
+padding:12px;
+
+margin-top:10px;
+
+border:none;
+
+border-radius:10px;
+
+font-size:16px;
+
+}
+
+
+
+button{
+
+background:#22c55e;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+
+
+.result{
+
+margin-top:20px;
+
+background:#111827;
+
+padding:15px;
+
+border-radius:15px;
+
+line-height:28px;
+
+}
+
+
+
+.admin{
+
+margin-top:25px;
+
+background:#111827;
+
+padding:15px;
+
+border-radius:15px;
+
+}
+
+
+label{
+
+display:block;
+margin-top:8px;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="container">
+
+
+
+<h1>💳 Nasiya</h1>
+
+
+
+<h2 id="show"></h2>
+
+
+
+
+<select id="type" onchange="updateShow()">
+
+
+
+<option value="ishli">
+Ishli
+</option>
+
+
+<option value="ishsiz">
+Ishsiz
+</option>
+
+
+<option value="pensioner">
+Pensioner
+</option>
+
+
+</select>
+
+
+
+
+
+<select id="month" onchange="updateShow()">
+
+
+
+<option value="3">
+3 oy
+</option>
+
+
+<option value="6">
+6 oy
+</option>
+
+
+<option value="12">
+12 oy
+</option>
+
+
+</select>
+
+
+
+
+
+<input
+
+id="money"
+
+placeholder="1 000 000"
+
+oninput="formatMoney(this)"
+
+>
+
+
+
+
+<button onclick="calculate()">
+
+Hisoblash
+
+</button>
+
+
+
+
+<div class="result" id="result">
+
+Natija
+
+</div>
+
+
+
+
+
+<div class="admin">
+
+
+<h2>⚙️ Admin panel</h2>
+
+
+
+
+<h3>👔 Ishli</h3>
+
+
+<label>3 oy foizi:</label>
+<input id="i3" type="number">
+
+
+<label>6 oy foizi:</label>
+<input id="i6" type="number">
+
+
+<label>12 oy foizi:</label>
+<input id="i12" type="number">
+
+
+
+
+
+<h3>🚫 Ishsiz</h3>
+
+
+<label>3 oy foizi:</label>
+<input id="is3" type="number">
+
+
+<label>6 oy foizi:</label>
+<input id="is6" type="number">
+
+
+<label>12 oy foizi:</label>
+<input id="is12" type="number">
+
+
+
+
+
+<h3>👴 Pensioner</h3>
+
+
+<label>3 oy foizi:</label>
+<input id="p3" type="number">
+
+
+<label>6 oy foizi:</label>
+<input id="p6" type="number">
+
+
+<label>12 oy foizi:</label>
+<input id="p12" type="number">
+
+
+
+<button onclick="save()">
+
+Saqlash
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+
+
+let foizlar = JSON.parse(
+
+localStorage.getItem("foizlar")
+
+)
+
+||
+
+{
+
+
+ishli:{
+3:10,
+6:15,
+12:20
+},
+
+
+ishsiz:{
+3:20,
+6:30,
+12:40
+},
+
+
+pensioner:{
+3:15,
+6:25,
+12:35
+}
+
+
+};
+
+
+
+
+
+
+function load(){
+
+
+i3.value=foizlar.ishli[3];
+i6.value=foizlar.ishli[6];
+i12.value=foizlar.ishli[12];
+
+
+is3.value=foizlar.ishsiz[3];
+is6.value=foizlar.ishsiz[6];
+is12.value=foizlar.ishsiz[12];
+
+
+p3.value=foizlar.pensioner[3];
+p6.value=foizlar.pensioner[6];
+p12.value=foizlar.pensioner[12];
+
+
+
+updateShow();
+
+
+}
+
+
+
+load();
+
+
+
+
+
+
+
+
+function save(){
+
+
+
+foizlar = {
+
+
+ishli:{
+
+3:Number(i3.value),
+6:Number(i6.value),
+12:Number(i12.value)
+
+},
+
+
+ishsiz:{
+
+3:Number(is3.value),
+6:Number(is6.value),
+12:Number(is12.value)
+
+},
+
+
+pensioner:{
+
+3:Number(p3.value),
+6:Number(p6.value),
+12:Number(p12.value)
+
+}
+
+
+
+};
+
+
+
+localStorage.setItem(
+
+"foizlar",
+
+JSON.stringify(foizlar)
+
+);
+
+
+
+updateShow();
+
+
+alert("✅ Saqlandi");
+
+
+
+}
+
+
+
+
+
+
+
+
+
+function updateShow(){
+
+
+
+let t=type.value;
+
+let m=month.value;
+
+
+
+show.innerHTML =
+
+`
+
+${t}
+
+${m} oy =
+
+${foizlar[t][m]}%
+
+`;
+
+
+
+}
+
+
+
+
+
+
+
+function formatMoney(input){
+
+
+let value =
+input.value.replace(/\D/g,'');
+
+
+
+input.value =
+value.replace(
+
+/\B(?=(\d{3})+(?!\d))/g,
+
+" "
+
+);
+
+
+}
+
+
+
+
+
+
+
+function calculate(){
+
+
+
+let t=type.value;
+
+let m=month.value;
+
+
+
+
+let summa=
+
+Number(
+
+money.value.replace(/\s/g,'')
+
+);
+
+
+
+if(!summa){
+
+result.innerHTML="❌ Miqdor kiriting";
+
+return;
+
+}
+
+
+
+
+let f=foizlar[t][m];
+
+
+
+let ustama=summa*f/100;
+
+
+let jami=summa+ustama;
+
+
+let oyiga=jami/m;
+
+
+
+
+
+result.innerHTML = `
+
+
+👤 ${t}
+
+<br>
+
+
+📅 ${m} oy
+
+<br>
+
+
+📈 ${f}%
+
+
+<br><br>
+
+
+💰 Jami:
+
+${jami.toLocaleString()} so'm
+
+
+<br>
+
+
+Har oy:
+
+${Math.round(oyiga).toLocaleString()} so'm
+
+
+`;
+
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
